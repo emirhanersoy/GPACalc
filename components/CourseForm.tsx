@@ -22,12 +22,12 @@ const CourseForm: React.FC<CourseFormProps> = ({
   gradingSystem,
   selectedCalculation,
 }) => {
-  // Default kredi dağılımı: 3 tane 6 kredi, 1 tane 5 kredi, 1 tane 3 kredi, 2 tane 2 kredi
-  const defaultCredits = [6, 6, 6, 5, 3, 2, 2]
+  // Default kredi dağılımı: 5, 6, 6, 6, 2, 5
+  const defaultCredits = [5, 6, 6, 6, 2, 5]
   
-  const [courseCount, setCourseCount] = useState<number>(7)
+  const [courseCount, setCourseCount] = useState<number>(6)
   const [courses, setCourses] = useState<Course[]>(
-    Array.from({ length: 7 }, (_, index) => ({
+    Array.from({ length: 6 }, (_, index) => ({
       id: `course-${index}`,
       name: "",
       credit: defaultCredits[index] || 6,
@@ -57,11 +57,7 @@ const CourseForm: React.FC<CourseFormProps> = ({
 
   const handleCourseCountChange = (count: number) => {
     if (count < 1) count = 1
-<<<<<<< HEAD
     if (count > 90) count = 90
-=======
-    if (count > 80) count = 80
->>>>>>> 44ad1b1c647378e4b5be68d4e7d974f24ee7f87e
 
     setCourseCount(count)
 
